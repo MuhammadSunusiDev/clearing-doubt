@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiat ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* 🌈 BACKGROUND */
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(120deg,
+        #4da6ff,
+        #3ddc97,
+        #ff7ac8,
+        #8b5a2b,
+        #ffd700
+    );
+
+    background-size:400% 400%;
+    animation:bgFlow 14s ease infinite;
+    font-family:'Poppins',sans-serif;
+    position:relative;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgFlow{
+    0%{background-position:0% 50%;}
+    25%{background-position:50% 0%;}
+    50%{background-position:100% 50%;}
+    75%{background-position:50% 100%;}
+    100%{background-position:0% 50%;}
+}
+
+/* 🔥 LOADER */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#fff0f7;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.spinner{
+    width:80px;
+    height:80px;
+    border:8px solid #ffd1e8;
+    border-top:8px solid #ff1493;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+.load-text{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff1493;
+    font-weight:600;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+/* CARD */
+.card{
+    width:90%;
+    max-width:600px;
+    padding:40px 28px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(18px);
+    text-align:center;
+    z-index:2;
+}
+
+/* NAME */
+h1{
+    font-family:'Dancing Script', cursive;
+    font-size:60px;
+    color:#ff1493;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.2);
+    margin-bottom:15px;
+    min-height:70px;
+}
+
+/* MESSAGE */
+.message{
+    font-size:16px;
+    color:#333;
+    margin-bottom:20px;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:13px 28px;
+    border-radius:15px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff1493;
+    color:white;
+}
+
+.maybe{
+    background:white;
+    color:#ff1493;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    color:#ff1493;
+    font-weight:600;
+}
+
+/* 😂 EMOJIS */
+.emoji{
+    position:absolute;
+    bottom:-50px;
+    font-size:24px;
+    animation:fly linear forwards;
+}
+
+@keyframes fly{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="spinner"></div>
+    <div class="load-text">Loading Surprise... ✨</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+
+    <h1 id="name"></h1>
+
+    <div class="message">
+        <b>Hey Rafiat</b> 😄
+I just want to quickly clear something before it turns into big grammar court case 😂 or like school rumors 😄 <br><br>
+
+I only use AI for learning and coding things like the website I made. I don’t use it to reply your messages or anything like that 😄<br>
+To be honest, using AI just to reply chats feels a bit funny to me… like “bro why am I letting robot do my talking?” 🤣😂😭 <br>
+So my Dear School mama🫡😊, I don’t do that. Everything I say to you is from me, not AI.<br>
+I just wanted to clear that so you don’t think I’ve upgraded myself to “auto-reply mode” 😅
+    </div
+    <p><b>Do U Understand?</b></p>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesMsg()">Understood</button>
+        <button class="maybe" onclick="maybeMsg()">Really Understood</button>
+    </div>
+
+    <div class="popup" id="popup"></div>
+
+</div>
+
+<script>
+
+/* 🌟 TYPING EFFECT */
+const text = "Clearing Doubt ✨";
+let i = 0;
+
+function typeName(){
+    const el = document.getElementById("name");
+
+    if(i < text.length){
+        el.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeName,150);
+    }
+}
+
+/* 🔥 LOADER FIRST, THEN START EVERYTHING */
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        document.getElementById("loader").style.display = "none";
+
+        // START TYPING AFTER LOADING
+        typeName();
+
+    }, 2500);
+
+});
+
+/* 💬 MESSAGES */
+function yesMsg(){
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("popup").innerHTML =
+    "Thank you 😊 I'm glad you understood. And tell me if I try";
+}
+
+function maybeMsg(){
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("popup").innerHTML =
+    "I really appreciate that 😊 And let me know if I try";
+}
+
+/* 😂 FLYING EMOJIS */
+const emojis = ["😂","🤣","😆","😁","😜","🤪","😹","🙃"];
+
+function createEmoji(){
+    const e = document.createElement("div");
+    e.classList.add("emoji");
+
+    e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+    e.style.left = Math.random()*100 + "vw";
+    e.style.fontSize = (20 + Math.random()*20) + "px";
+    e.style.animationDuration = (4 + Math.random()*4) + "s";
+
+    document.body.appendChild(e);
+
+    setTimeout(()=>e.remove(),8000);
+}
+
+setInterval(createEmoji,300);
+
+</script>
+
+</body>
+</html>
